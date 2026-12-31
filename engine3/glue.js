@@ -1,0 +1,21 @@
+// joins the new engine with the cards of the older one: people become cut-out pictures, captions sit under the picture
+const PX=160,picOf=(id,o)=>{const f={};for(const k of ['up','hug','clap','wave','gest'])if(o[k])f[k]=true;return sprite(id,o.t||0,f,o.mood==='smile'||!o.mood?'smile':o.mood,false)};
+const idOf=c=>Object.keys(SPEC.cast).find(k=>SPEC.cast[k]===c);
+drawChar=function(c,x,y,o){const id=idOf(c),w=3.174*PX;return `<image href="${picOf(id,o)}" x="${x-w/2}" y="${y-2.887*PX}" width="${w}" height="${w}"/>`};
+bolbolC=function(x,y,s,o={}){return SPEC.cast.bolbol?`<g transform="translate(${x} ${y}) scale(${s})">${drawChar(SPEC.cast.bolbol,0,0,o)}</g>`:''};
+const capT=(b,t)=>{const L=b.text.length>46?wrap2(b.text,46):[b.text],sz=L.length>1?58:64,k=backOut(prog(t,b.t0,.3)),col=b.color?'#ff9ed0':b.who?'#ffe14d':'#fff',y0=L.length>1?792:846;return `<g transform="translate(800 ${y0}) scale(${k}) translate(-800 ${-y0})">${L.map((l,i)=>`<text x="800" y="${y0+i*66}" font-family="Lalezar" font-size="${sz}" fill="${col}" stroke="#43187f" stroke-width="13" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" direction="rtl">${l}</text>`).join('')}</g>`};
+const host=document.getElementById('st');host.innerHTML='<div id="wrap" style="position:relative;width:1920px;height:1080px;background:#2a1540"><div id="gl" style="position:absolute;inset:0"></div><div id="ov" style="position:absolute;inset:0"></div></div>';
+E3.R.domElement.style.cssText='width:1920px;height:1080px;display:block';document.getElementById('gl').appendChild(E3.R.domElement);
+window.draw=async(i,t)=>{const sc=SPEC.scenes[i],gl=document.getElementById('gl'),ov=document.getElementById('ov'),wr=document.getElementById('wrap');
+  if(sc.kind==='thumb'){ // thumbnail: the hero close up in the real place of the story
+    gl.style.display='';const kid=SPEC.cast[sc.hero].t==='kid',y=kid?1.32:1.9;draw3({bg:sc.bg,chars:[[sc.hero,800,{}]],cam:[[.75,y+.1,4.1],[.72,y-.12,0]],dur:3,beats:[{t0:-9,t1:99,mood:{[sc.hero]:sc.mood},act:sc.mood==='happy'?{[sc.hero]:'up'}:{},fx:{}}]},1.2);
+    const L=sc.words;ov.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1920" height="1080" style="display:block">${sc.prop?`<g transform="translate(1010 700) rotate(8) scale(3.7)">${propSvg(sc.prop,62)}</g>`:''}${sc.mood==='sad'?tear(330,560,.5)+tear(520,560,1):''}${L.map((l,k)=>`<g transform="rotate(-3 1150 ${230+k*170})">${title(1130,250+k*185,l,190,k?'#fff':'#ffeb3b','#4a148c')}</g>`).join('')}${emo(sc.flag,1430,760,200)}<image href="${LOGO}" x="30" y="30" width="180" height="180"/></svg>`;await Promise.all([...ov.querySelectorAll('image')].map(q=>q.decode().catch(()=>0)));return}
+  if(sc.kind){const h=render(i,t);gl.style.display='none';wr.style.background='#2a1540';ov.style.clipPath='';ov.innerHTML=h}
+  else{gl.style.display='';const r=draw3(sc,t);let o='';
+    for(const b of r.cur)for(const id in b.fx||{}){const q=r.heads[id];if(!q)continue;const fx=b.fx[id],g=s=>`<g transform="translate(${q.x} ${q.y}) scale(${q.s*1.15})">${s}</g>`;
+      if(fx==='hearts')o+=g(hearts(t,b.t0,0,-90));if(fx==='tears')o+=g(tear(-34,18,t)+tear(34,18,t+.6));if(fx==='q')o+=g(qmark(q.x>980?135:-120,-70+bobY(t,6)));if(fx==='angry')o+=g(angryMark(125,-95));if(fx==='sparkles')o+=g(sparkles(t,0,10,150,6));if(fx==='zzz')o+=g(zzz(t,70,-60))}
+    if(sc.lmk){const k=backOut(prog(t,.35,.6)),k2=backOut(prog(t,.7,.6));o+=`<g transform="translate(610 430) scale(${k}) rotate(${Math.sin(t*1.6)*2})"><circle r="205" fill="#fff" stroke="#43187f" stroke-width="9"/>${emo(sc.lmk.e,0,0,250)}</g><g transform="translate(1040 420) scale(${k2}) rotate(${Math.sin(t*2)*5})">${emo(sc.lmk.flag,0,0,290)}</g>`}
+    const b=r.cur.filter(q=>q.text).pop();if(b)o+=capT(b,t);
+    const ir=sc.iris?lerp(0,1150,easeOut(prog(t,0,.7))):2000;const cp=ir<1100?`circle(${ir}px at 960px 540px)`:'';gl.style.clipPath=cp;ov.style.clipPath=cp;
+    ov.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1920" height="1080" style="display:block">${o}<image href="${LOGO}" x="25" y="25" width="100" height="100"/></svg>`}
+  await Promise.all([...ov.querySelectorAll('image')].map(q=>q.decode?q.decode().catch(()=>0):0));};

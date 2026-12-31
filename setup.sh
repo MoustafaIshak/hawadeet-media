@@ -2,11 +2,11 @@
 # setup.sh : installs the video tools of the tools branch into their fixed places (/root/fix, /root/sh, /root/scripts, /root/asr). Safe to run again.
 set -e
 R=$(cd "$(dirname "$0")"; pwd)
-mkdir -p /root/fix/engine2 /root/fix/new /root/sh /root/scripts /root/asr /root/.fonts
-cp $R/engine2/* /root/fix/engine2/; cp -r $R/maker/* /root/fix/new/; cp $R/shorts/* /root/sh/; cp $R/scripts/* /root/scripts/; cp $R/fonts/* /root/.fonts/; fc-cache -f >/dev/null 2>&1 || true
+mkdir -p /root/fix/engine2 /root/fix/engine3 /root/fix/new /root/sh /root/scripts /root/asr /root/.fonts
+cp $R/engine2/* /root/fix/engine2/; cp $R/engine3/* /root/fix/engine3/; cp -r $R/maker/* /root/fix/new/; cp $R/shorts/* /root/sh/; cp $R/scripts/* /root/scripts/; cp $R/fonts/* /root/.fonts/; fc-cache -f >/dev/null 2>&1 || true
 fc-list | grep -qi "Noto Color Emoji" || (apt-get update -qq && apt-get install -y -qq fonts-noto-color-emoji) || echo "WARNING: no emoji font"
 which ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq ffmpeg)
-python3 -c "import playwright, onnxruntime, numpy" 2>/dev/null || pip install -q --break-system-packages playwright onnxruntime numpy
+python3 -c "import playwright, onnxruntime, numpy, soundfile" 2>/dev/null || pip install -q --break-system-packages playwright onnxruntime numpy soundfile
 python3 - <<'P' || python3 -m playwright install --with-deps chromium
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p: p.chromium.launch().close()

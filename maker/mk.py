@@ -8,7 +8,7 @@ from script import block
 FPS = 25; SR = 44100
 doc = int(sys.argv[1]); W = f'/root/fix/new/{doc}'; ep = doc - 12
 AR = '٠١٢٣٤٥٦٧٨٩'; arnum = lambda n: ''.join(AR[int(c)] for c in str(n))
-cfg = CFG[doc]; cast, hero = build_cast(cfg['cast']); BY = cfg.get('by', [])
+cfg = CFG[doc]; cast, hero = build_cast(cfg['cast']); [cast[k]['o'].update(v) for k, v in cfg.get('look', {}).items()]; BY = cfg.get('by', [])
 blk = block(doc); m = re.match(r'## [٠-٩]+\. (.+?) \((.+?)\)', blk); title, lesson = m.group(1), m.group(2)
 c = re.search(r'\*\*🌍 بلد الحدّوتة: ([^*]+)\*\*', blk).group(1); city, country = [x.strip() for x in c.split('،')] if '،' in c else (c, c)
 C = COUNTRY[country]; bolbol = 'بلبل' in blk
@@ -91,6 +91,14 @@ def frame(segs, lead=LEAD, tail=TAIL):
         s = k / FPS - off
         if a <= s <= b and 0 <= int(s * FPS) < len(ENV): env[k] = ENV[int(s * FPS)]
     return n, off, (a, b), [round(float(v), 2) for v in env]
+KEEP = json.load(open(f'{W}/keep.json')) if os.path.exists(f'{W}/keep.json') else None
+if KEEP:   # the finished soundtrack stays untouched: scenes follow one another without gaps, cut in the middle of each pause
+    flat = [q for p in P for q in p]; hookn = len(P[0]); cut = lambda x, y: max(x['t1'] + .05, y['t0'] - min(.35, (y['t0'] - x['t1']) / 2))
+    BA = {id(q): (0 if i == 0 else KEEP['intro'][1] if i == hookn else cut(flat[i - 1], q)) for i, q in enumerate(flat)}
+    BZ = {id(q): (KEEP['outro'] if i == len(flat) - 1 else KEEP['intro'][0] if i == hookn - 1 else cut(q, flat[i + 1])) for i, q in enumerate(flat)}
+    def frame(segs, lead=LEAD, tail=TAIL):
+        a, b = round(BA[id(segs[0])] * FPS), round(BZ[id(segs[-1])] * FPS); n = b - a
+        return n, -a / FPS, (a / FPS, b / FPS), [round(float(ENV[a + k]), 2) if a + k < len(ENV) and any(q['t0'] - .1 <= (a + k) / FPS <= q['t1'] + .15 for q in segs) else 0 for k in range(n)]
 def push(sc, n, src, env, lead=LEAD):
     sc.update(frames=n, dur=n / FPS, env=env); audio.append((len(scenes), src[0], src[1], lead)); scenes.append(sc)
 
@@ -135,7 +143,12 @@ def story_scene(segs, prev_ids, prev_bg, extra=None, hook=False):
         if any(k in txt for k in cfg['pkw']): hold = cfg.get('holder') if cfg.get('holder') in present else (subj if cast[subj]['t'] == 'kid' else hero)
         base = {'mood': {subj: md}, 'act': act, 'fx': {subj: fx} if fx else {}}
         if md == 'happy' and bi == len(segs) - 1 and not act: base['fx'] = {subj: 'sparkles'}
-        if hold: base['hold'] = hold; base['prop'] = cfg.get('prop_at', {}).get(len(scenes), cfg['prop'])
+        for kw, e in cfg.get('props', {}).items():
+            if kw in txt: hold = hold or (subj if sp or cast[subj]['t'] == 'kid' else hero); base['prop'] = e
+        for kw, who_ in cfg.get('hold_by', {}).items():
+            if kw in txt: hold = who_
+        if hold and base.get('prop'): base['hold'] = hold
+        elif hold: base['hold'] = hold; base['prop'] = cfg.get('prop_at', {}).get(len(scenes), cfg['prop'])
         if re.search(r'طاخ|وقعت|وقع |اتكسر|بوم|اتقطع', txt): base['shake'] = round(t0 + .4, 2)
         ws = s['ws']; q = 0
         if sp:
@@ -227,7 +240,10 @@ hop = SR // 50; e = np.abs(vo[:N // hop * hop].reshape(-1, hop)).max(1) > .02; k
 mix = vo[:, None] * 1.0 + mu * (.62 * (1 - .66 * np.clip(duck * 1.3, 0, 1)))[:, None]
 for nm, f in [('intro', 'intro'), ('outro', 'outro')]:
     x = rd(f'/root/fix/new/common/{f}.wav'); p = int(tpos[nm] * SR); x = x[:N - p]; mix[p:p + len(x)] += x
-mix = np.tanh(mix); import soundfile as sf; sf.write(f'{W}/audio.wav', mix, SR, subtype='PCM_16')
+mix = np.tanh(mix)
+if KEEP: subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', KEEP['src'], '-vn', '-ar', str(SR), '-ac', '2', f'{W}/audio.wav'], check=True)
+else:
+    import soundfile as sf; sf.write(f'{W}/audio.wav', mix, SR, subtype='PCM_16')
 json.dump({'order': order, 'tpos': {str(k): v for k, v in tpos.items()}, 'total': t, 'ep': ep, 'title': title, 'lesson': lesson, 'city': city, 'country': country}, open(f'{W}/plan.json', 'w'), ensure_ascii=False)
 for i, s in enumerate(scenes): print(i, s.get('kind') or s['bg'], round(s['dur'], 1), [c[0] for c in s.get('chars', [])], ' / '.join((b.get('who') or '·') + ':' + b['text'] for b in s.get('beats', []) if b.get('text')))
 print('total', round(t, 1))

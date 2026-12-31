@@ -43,6 +43,25 @@ Video branches are pushed from /tmp/tb/m by pushnew.sh and pushshorts.sh.
 - `bash make.sh DOC` renders one episode in about 6 minutes and can be repeated after a stop (finished scenes are kept). Run it in the foreground, one or two episodes per command.
 - Check every final.mp4: `ffmpeg -v error -i final.mp4 -f null -` prints nothing, length 3–4.5 minutes, a sheet of stills looks right, thumbnail readable.
 
+## The look test (Moustafa, 31 Dec 2026)
+He wants every day: 1 episode in the new 3D look, 1 in the new 2D look, 2 in the old look, to see which look brings more views. Script, voice, songs, title pattern, length and structure stay the same for all of them: only the drawing differs.
+- `python3 look.py 2027-01-10 …` prints which slot gets which look (it rotates, so no look owns the best hour). Follow it for every episode you make. Never swap a look for convenience; if one fails, make that episode in the old look and write it down.
+- `bash make.sh DOC 3d` / `2d` / `old`. Same spec.json, same cfg.py. The choice is kept in DOC/look, and the thumbnail and Short follow it. On 2 cores a 4-minute episode takes about 6 minutes in old and 2d, 15–20 in 3d: use a long timeout or run it in the background and wait; finished scenes are kept.
+- Preview: `python3 /root/fix/engine3/render3.py DOC/spec.json /tmp/p.jpg 3d pv 0:1 5:4 …` and LOOK at every scene: nobody hides the speaker, the prop is in the right hand.
+- engine3 has the same 17 places plus `pebble` (stone seafront) and `temple` (Egyptian temple); those two exist only in 3d/2d. New places go into BGS in engine3/e3.js, then `bash /root/fix/engine3/build.sh`.
+- Optional cfg keys: `props` {word: emoji} for more than one prop, `hold_by` {word: person} for who holds it, `look` {person: colours} (a woman without a scarf: wrap None, hair, band). 🎣 is drawn as a real rod with a line in 3d/2d.
+- A DOC folder with keep.json (intro and outro times, src video) redraws a finished video over its untouched soundtrack.
+- After scheduling, add a line per episode to scripts/LOOKS.csv: episode,date,slot,look. Do NOT put the look in the title, text or tags.
+- Report: compare the looks only by episodes of the same age (views after 3 and after 7 days, average view time, percentage watched), median per look, without the advertised videos. Say how many episodes each number rests on. No winner is named before each look has at least 14 episodes that are 7 days old.
+
+## Something different every day (Moustafa, 31 Dec 2026)
+- Every Friday 18:00 Berlin from 15 Jan 2027: كابتن بلبل is the hero of a full adventure with زقزوقة, شمشون and عمّو فهّيم, not a guest. For weeks already written, take that Friday's Bolbol story, expand it and move it to 18:00 by swapping the two script numbers. His short speaking part once a day stays.
+- The 4 stories of a day have 4 different types (funny, adventure, riddle, bedtime, friendship, animal hero, discovery), whatever their look. Record the type in INDEX.md.
+- Vary length, how the problem starts, who solves it, how it ends. Not every story is «child errs, adult explains, child apologises». Revise the scripts that already exist before voicing them.
+- Keep «كان يا ما كان», «توتة توتة», the moral line, the songs and the call to action, and the marker words mk.py needs («الخريطة», «تعرفوا» with capital, population, currency, «وعارفين», «توتة»).
+- One true detail of the place, one real joke, dialogue that moves the story. If changing country and object would leave the same story as another episode, rewrite it.
+- Vary titles, descriptions and thumbnails. Never invent memories or statements of Moustafa or Shorooq.
+
 ## Shorts
 `python3 /root/sh/newshort.py DOC "title emoji" …` → /root/sh/out/EP.mp4. Look at a sheet of stills.
 
