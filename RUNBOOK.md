@@ -2,6 +2,8 @@
 
 Owner: Moustafa. Reply to him in Egyptian Arabic. He approved (31 Dec 2026) that this job writes, voices, renders and schedules on YouTube and Facebook without waiting for his OK on each video.
 
+The work is done by a team: read TEAM.md next (one manager, seven specialists).
+
 ## Goal of every Monday run (16:00 Europe/Berlin)
 When the run ends, this week (Mon–Sun), next week and the week after next are fully scheduled. 4 stories a day, 28 a week.
 
