@@ -1,0 +1,159 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.hw{direction:rtl;font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.hw h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.hw h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.hw p{margin:0;line-height:1.7}.hw .mut{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.6}
+.hw .lead{font-size:var(--cds-font-size-heading);line-height:1.7}
+.hw .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.hw .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-md)}
+.hw .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.hw .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:32px;line-height:1.3;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hw .n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.hw .goal{margin-top:var(--cds-gap-md)}.hw .goal .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hw .bar{height:12px;border-radius:6px;background:var(--cds-chart-grid);overflow:hidden;margin:6px 0;min-height:12px}.hw .bar i{display:block;height:100%;border-radius:6px}
+.hw .plot{position:relative;min-height:230px;direction:ltr}.hw .plot svg{display:block}.hw .plot text{font-size:12px;fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.hw .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 10px;font-size:12px;white-space:nowrap;direction:rtl}
+.hw .scroll{overflow-x:auto}.hw table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.hw th,.hw td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--color-border-line);vertical-align:top}.hw th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption)}
+.hw td.num{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.hw ul{margin:0;padding-inline-start:20px;line-height:1.8}
+.hw a{color:inherit}
+</style>
+<div class="hw" dir="rtl" lang="ar">
+<header>
+  <h1 id="title">لوحة نمو «حواديت حول العالم»</h1>
+  <p class="lead" id="lead">القناة عندها <b class="n" data-draw="subs" data-source="kpi" data-field="subs" data-row="0">—</b> مشترك، و<b class="n" data-draw="orgH" data-source="kpi" data-field="organicHours" data-row="0">—</b> ساعة مشاهدة من غير إعلانات. الناقص للمونتايزيشن هو الساعات.</p>
+</header>
+
+<section class="grid" id="kpis">
+  <div class="card" id="k-subs" data-embeddable><div class="mut">المشتركين دلوقتي</div><div class="big" data-draw="subs" data-source="kpi" data-field="subs" data-row="0">—</div><div class="mut">زادوا <span class="n" data-draw="subs7" data-source="kpi" data-field="subs7" data-row="0">—</span> في آخر ٧ أيام مسجّلة</div></div>
+  <div class="card" id="k-orgv" data-embeddable><div class="mut">مشاهدات الحواديت الطويلة من غير المعلن عنها</div><div class="big" data-draw="orgV" data-source="kpi" data-field="organicViews" data-row="0">—</div><div class="mut">متوسط <span class="n" data-draw="avgV" data-source="kpi" data-field="avgViews" data-row="0">—</span> للحدوتة</div></div>
+  <div class="card" id="k-ad" data-embeddable><div class="mut">نسبة المشاهدات اللي جات من إعلانات</div><div class="big" data-draw="adShare" data-source="kpi" data-field="adShare" data-row="0">—</div><div class="mut"><span class="n" data-draw="adV" data-source="kpi" data-field="adViews" data-row="0">—</span> مشاهدة إعلان</div></div>
+  <div class="card" id="k-week" data-embeddable><div class="mut">ساعات من غير إعلانات في أسبوع</div><div class="big" data-draw="wkH" data-source="week" data-field="hours" data-row="0">—</div><div class="mut" data-draw="wkRange">—</div></div>
+</section>
+
+<section class="card" id="money" data-embeddable>
+  <h2>إحنا فين من المونتايزيشن</h2>
+  <p class="mut">يوتيوب بيفتح على مرحلتين. المرحلة الأولى (٥٠٠ مشترك + ٣٬٠٠٠ ساعة) مزاياها زي العضويات مش متاحة لقنوات الأطفال. المرحلة التانية (١٬٠٠٠ مشترك + ٤٬٠٠٠ ساعة) هي اللي بتفتح أرباح الإعلانات.</p>
+  <div class="goal"><div class="row"><b>المشتركين: هدف 1,000</b><span class="n" data-draw="pSubs" data-source="goals" data-field="subsPct" data-row="0">—</span></div><div class="bar" data-draw="bSubs"></div></div>
+  <div class="goal"><div class="row"><b>الساعات: هدف 3,000</b><span class="n" data-draw="p3" data-source="goals" data-field="pct3000" data-row="0">—</span></div><div class="bar" data-draw="b3"></div><p class="mut">بالسرعة الحالية: حوالي <b data-draw="d3000" data-source="goals" data-field="date3000" data-row="0">—</b></p></div>
+  <div class="goal"><div class="row"><b>الساعات: هدف 4,000 (أرباح الإعلانات)</b><span class="n" data-draw="p4" data-source="goals" data-field="pct4000" data-row="0">—</span></div><div class="bar" data-draw="b4"></div><p class="mut">بالسرعة الحالية: حوالي <b data-draw="d4000" data-source="goals" data-field="date4000" data-row="0">—</b></p></div>
+  <p class="mut">الساعات هنا تقدير: كل الحواديت الطويلة ما عدا الحلقتين المعلن عنهم. الرقم الرسمي في YouTube Studio، صفحة Earn. ساعات الإعلانات والشورتس ما بتتحسبش.</p>
+</section>
+
+<section class="card" id="budget" data-embeddable>
+  <h2>محتاجين بادجت ماركتينج؟</h2>
+  <p id="b-yes" hidden>المشتركين لسه تحت 1,000، فإعلان صغير هدفه «مشتركين» ممكن يساعد. الساعات مش بتيجي من الإعلانات.</p>
+  <p id="b-no" hidden><b>لأ، مش عشان المونتايزيشن.</b> هدف المشتركين اتحقق، والناقص ساعات، وساعات الإعلانات ما بتتحسبش.</p>
+  <ul>
+    <li>الحلقتين المعلن عنهم جابوا <span class="n" data-draw="adH" data-source="kpi" data-field="adHours" data-row="0">—</span> ساعة ما بتدخلش في الهدف.</li>
+    <li>الفلوس أنفع في حاجة بتزوّد الساعات: فيديوهات تجميع طويلة، وصور غلاف أقوى، وأول ١٠ ثواني أحلى.</li>
+    <li>لو عايز تجرّب إعلان، خلّيه صغير وبمدة محددة، وعلى حدوتة ناجحة لوحدها من الجدول اللي تحت.</li>
+  </ul>
+  <p class="mut">المصروف على الإعلانات مش ظاهر هنا، لأن حساب Google Ads مش متوصّل بـMetricool.</p>
+</section>
+
+<section class="card" id="daily" data-embeddable><h2>المشاهدات كل يوم</h2><p class="mut">كل المشاهدات، بالإعلانات. قفزة ديسمبر معاها إعلان حلقة «لارا وتليفون الشوكولاتة».</p><div class="plot" data-draw="dailyChart" data-source="daily"></div></section>
+
+<div class="two">
+<section class="card" id="sources" data-embeddable><h2>الناس بتيجي منين</h2><p class="mut">حسب تقرير Metricool لمصادر المشاهدات.</p><div class="plot" data-draw="srcChart" data-source="trafficAr"></div></section>
+<section class="card" id="fb" data-embeddable><h2>فيسبوك</h2><p><b class="n" data-draw="fbF" data-source="fb" data-field="followers" data-row="0">—</b> متابع. الظهور في آخر ٧ أيام مسجّلة <b class="n" data-draw="fbV" data-source="fb" data-field="views7" data-row="0">—</b>، يعني حوالي <b class="n" data-draw="fbP" data-source="fb" data-field="perPost" data-row="0">—</b> لكل بوست.</p><p class="mut">أعلى أسبوع كان <span class="n" data-draw="fbM" data-source="fb" data-field="best7" data-row="0">—</span> ظهور، وقت ما كان فيه إعلانات على الصفحة في نوفمبر.</p></section>
+</div>
+
+<section class="card" id="top" data-embeddable><h2>أكتر حواديت جابت مشاهدات لوحدها</h2><p class="mut">من غير الحلقتين المعلن عنهم. «متوسط» هو متوسط مدة المشاهدة بالثانية.</p>
+<div class="scroll"><table data-source="topLong" data-row-key="id"><thead><tr><th data-field="title">الحدوتة</th><th data-field="views">مشاهدات</th><th data-field="hours">ساعات</th><th data-field="avgSec">متوسط (ث)</th></tr></thead><tbody data-draw="topLong"></tbody></table></div></section>
+
+<section class="card" id="weekbest" data-embeddable><h2>الأحسن في آخر أسبوع</h2><p class="mut">بالساعات، لأنها اللي بتقرّبنا من الهدف. من غير الحلقتين المعلن عنهم ومن غير الشورتس.</p>
+<div class="scroll"><table data-source="topWeek" data-row-key="id"><thead><tr><th data-field="title">الحدوتة</th><th data-field="views">مشاهدات</th><th data-field="hours">ساعات</th></tr></thead><tbody data-draw="topWeek"></tbody></table></div></section>
+
+<section class="card" id="shorts" data-embeddable><h2>أحسن الشورتس</h2>
+<div class="scroll"><table data-source="topShorts" data-row-key="id"><thead><tr><th data-field="title">الشورت</th><th data-field="views">مشاهدات</th><th data-field="likes">إعجاب</th></tr></thead><tbody data-draw="topShorts"></tbody></table></div></section>
+</div>
+<script>
+// the recent week ends 3 days ago, because YouTube's numbers arrive about 2 days late
+(function(){ const d = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10); dash.setParams({from: d(9), to: d(3)}); })();
+const vids = ({answer}) => {
+  if (!answer || !Array.isArray(answer.rows)) throw new Error((answer && (answer.error && answer.error.message || answer.error)) || 'No rows came back');
+  return answer.rows.map((r) => ({id: r[1], date: r[0].slice(0, 4) + '-' + r[0].slice(4, 6) + '-' + r[0].slice(6, 8), title: r[2], views: +r[3] || 0, minutes: +r[4] || 0, avgSec: +r[5] || 0, likes: +r[6] || 0, isShort: /#shorts/i.test(r[2]) ? 'yes' : 'no', advertised: ['eMyfSslWjYk', 'Kbt-5vTVPeQ'].includes(r[1]) ? 'yes' : 'no'}));
+};
+dash.loader('videos', {description: 'One row per video. "advertised" marks the two videos that ran as ads.', fn: vids});
+dash.loader('recent', {description: 'One row per video, for the chosen week only. "advertised" marks the two videos that ran as ads.', fn: vids});
+dash.loader('daily', {description: 'One row per day, oldest first.', fn: ({answer}) => {
+  if (!answer || !Array.isArray(answer.rows)) throw new Error('No rows came back');
+  const n = (v) => v == null ? null : +v;
+  return answer.rows.map((r) => ({date: r[4].slice(0, 4) + '-' + r[4].slice(4, 6) + '-' + r[4].slice(6, 8), subscribers: n(r[0]), views: n(r[1]), gained: n(r[2]), lost: n(r[3])})).sort((a, b) => a.date < b.date ? -1 : 1);
+}});
+dash.loader('traffic', {description: 'One row per traffic source.', fn: ({answer}) => {
+  if (!answer || !Array.isArray(answer.rows)) throw new Error('No rows came back');
+  return answer.rows.map((r) => ({source: r[0], views: +r[1] || 0}));
+}});
+dash.loader('facebook', {description: 'One row per day, oldest first.', fn: ({answer}) => {
+  if (!answer || !Array.isArray(answer.rows)) throw new Error('No rows came back');
+  const n = (v) => v == null ? null : +v;
+  return answer.rows.map((r) => ({date: r[3].slice(0, 4) + '-' + r[3].slice(4, 6) + '-' + r[3].slice(6, 8), followers: n(r[0]), posts: n(r[1]), mediaViews: n(r[2])})).sort((a, b) => a.date < b.date ? -1 : 1);
+}});
+dash.calc('kpi', {title: 'Headline numbers', description: 'Organic means every long video except the two that ran as ads.', inputs: ['videos', 'daily', 'traffic'], fn: (videos, daily, traffic) => {
+  const sum = (a, k) => a.reduce((s, r) => s + (r[k] || 0), 0);
+  const org = videos.filter((v) => v.isShort === 'no' && v.advertised === 'no'), ads = videos.filter((v) => v.advertised === 'yes');
+  const subs = daily.filter((d) => d.subscribers != null), seen = daily.filter((d) => d.views != null).slice(-7);
+  const adV = traffic.filter((t) => t.source === 'ADVERTISING').reduce((s, t) => s + t.views, 0), all = sum(traffic, 'views');
+  return [{subs: subs.length ? subs[subs.length - 1].subscribers : null, subs7: sum(seen, 'gained') - sum(seen, 'lost'), organicViews: sum(org, 'views'), organicHours: Math.round(sum(org, 'minutes') / 60), avgViews: org.length ? Math.round(sum(org, 'views') / org.length) : null, adViews: adV, adShare: all ? Math.round(adV / all * 100) : null, adHours: Math.round(sum(ads, 'minutes') / 60)}];
+}});
+dash.calc('week', {title: 'Organic watch hours in the week', description: 'Long videos watched in the chosen 7 days, without the two advertised ones.', inputs: ['recent'], fn: (recent) => {
+  const p = dash.params(), org = recent.filter((v) => v.isShort === 'no' && v.advertised === 'no');
+  return [{hours: Math.round(org.reduce((s, v) => s + v.minutes, 0) / 60), from: p.from, to: p.to}];
+}});
+dash.calc('goals', {title: 'Distance to monetization', description: 'Dates assume the hours of the chosen week repeat every week.', inputs: ['kpi', 'week'], fn: (kpi, week) => {
+  const k = kpi[0], w = week[0], when = (goal) => { const left = goal - k.organicHours; if (left <= 0) return 'اتحقق'; if (!w.hours) return '—'; const d = new Date(Date.parse(w.to) + left / w.hours * 7 * 864e5); return ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+  return [{subsPct: Math.round(k.subs / 1000 * 100), pct3000: Math.round(k.organicHours / 3000 * 100), pct4000: Math.round(k.organicHours / 4000 * 100), date3000: when(3000), date4000: when(4000)}];
+}});
+dash.calc('topLong', {title: 'Top long videos without ads', inputs: ['videos'], fn: (videos) => videos.filter((v) => v.isShort === 'no' && v.advertised === 'no').sort((a, b) => b.views - a.views).slice(0, 10).map((v) => ({id: v.id, title: v.title, views: v.views, hours: Math.round(v.minutes / 6) / 10, avgSec: v.avgSec}))});
+dash.calc('topWeek', {title: 'Best long videos of the week by hours', inputs: ['recent'], fn: (recent) => recent.filter((v) => v.isShort === 'no' && v.advertised === 'no').sort((a, b) => b.minutes - a.minutes).slice(0, 5).map((v) => ({id: v.id, title: v.title, views: v.views, hours: Math.round(v.minutes / 6) / 10}))});
+dash.calc('topShorts', {title: 'Top Shorts', inputs: ['videos'], fn: (videos) => videos.filter((v) => v.isShort === 'yes').sort((a, b) => b.views - a.views).slice(0, 5).map((v) => ({id: v.id, title: v.title, views: v.views, likes: v.likes}))});
+dash.calc('trafficAr', {title: 'Traffic sources, named in Arabic', inputs: ['traffic'], fn: (traffic) => {
+  const N = {ADVERTISING: 'إعلانات', RELATED_VIDEO: 'فيديوهات مقترحة', YT_CHANNEL: 'صفحة القناة', YT_OTHER_PAGE: 'صفحات يوتيوب تانية', SUBSCRIBER: 'المشتركين', SHORTS: 'الشورتس', YT_SEARCH: 'البحث'};
+  const big = traffic.filter((t) => N[t.source]).map((t) => ({name: N[t.source], views: t.views})).sort((a, b) => b.views - a.views), rest = traffic.filter((t) => !N[t.source]).reduce((s, t) => s + t.views, 0);
+  return big.concat(rest ? [{name: 'غيرهم', views: rest}] : []);
+}});
+dash.calc('fb', {title: 'Facebook summary', inputs: ['facebook'], fn: (facebook) => {
+  const f = facebook.filter((r) => r.followers != null), m = facebook.filter((r) => r.mediaViews != null), s = (a, k) => a.reduce((t, r) => t + (r[k] || 0), 0), last = m.slice(-7); let best = 0;
+  for (let i = 0; i + 7 <= m.length; i++) best = Math.max(best, s(m.slice(i, i + 7), 'mediaViews'));
+  return [{followers: f.length ? f[f.length - 1].followers : null, views7: s(last, 'mediaViews'), perPost: s(last, 'posts') ? Math.round(s(last, 'mediaViews') / s(last, 'posts')) : null, best7: best}];
+}});
+const fmt = (v) => v == null ? '—' : d3.format(',')(v), pct = (v) => v == null ? '—' : v + '%', same = (v) => v == null ? '—' : v;
+const one = (name, src, f, show) => dash.draw(name, (el) => { const g = dash.data(src); el.textContent = g.status === 'ok' && g.data && g.data[0] ? show(g.data[0][f]) : '—'; });
+one('subs', 'kpi', 'subs', fmt); one('orgH', 'kpi', 'organicHours', fmt); one('subs7', 'kpi', 'subs7', fmt); one('orgV', 'kpi', 'organicViews', fmt); one('avgV', 'kpi', 'avgViews', fmt); one('adShare', 'kpi', 'adShare', pct); one('adV', 'kpi', 'adViews', fmt); one('adH', 'kpi', 'adHours', fmt);
+one('wkH', 'week', 'hours', fmt); one('pSubs', 'goals', 'subsPct', pct); one('p3', 'goals', 'pct3000', pct); one('p4', 'goals', 'pct4000', pct); one('d3000', 'goals', 'date3000', same); one('d4000', 'goals', 'date4000', same);
+one('fbF', 'fb', 'followers', fmt); one('fbV', 'fb', 'views7', fmt); one('fbP', 'fb', 'perPost', fmt); one('fbM', 'fb', 'best7', fmt);
+dash.draw('wkRange', (el) => { const p = dash.params(); el.textContent = p.from ? 'من ' + p.from.slice(8) + '/' + p.from.slice(5, 7) + ' لـ ' + p.to.slice(8) + '/' + p.to.slice(5, 7) : '—'; });
+const bar = (name, f) => dash.draw(name, (el) => { const g = dash.data('goals'), v = g.status === 'ok' && g.data[0] ? Math.min(100, g.data[0][f]) : 0; const i = document.createElement('i'); i.style.width = v + '%'; i.style.background = v >= 100 ? 'var(--color-ok)' : dash.colors[0]; el.replaceChildren(i); });
+bar('bSubs', 'subsPct'); bar('b3', 'pct3000'); bar('b4', 'pct4000');
+dash.onData(() => { const g = dash.data('kpi'), ok = g.status === 'ok' && g.data[0]; document.querySelectorAll('#b-no').forEach((e) => { e.hidden = !(ok && g.data[0].subs >= 1000); }); document.querySelectorAll('#b-yes').forEach((e) => { e.hidden = !(ok && g.data[0].subs < 1000); }); });
+const table = (name, src, cols) => dash.draw(name, (tb) => { const g = dash.data(src); if (g.status === 'error') { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = cols.length; td.textContent = 'البيانات ما حمّلتش.'; tr.append(td); tb.replaceChildren(tr); return; }
+  tb.replaceChildren(...(g.status === 'ok' ? g.data : []).map((r) => { const tr = document.createElement('tr'); tr.setAttribute('data-key', encodeURIComponent(r.id)); cols.forEach((c) => { const td = document.createElement('td'); if (c === 'title') { const a = document.createElement('a'); a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(r.id); a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.title.replace(/#shorts/i, '').split('|')[0].trim(); td.append(a); } else { td.className = 'num'; td.textContent = fmt(r[c]); } tr.append(td); }); return tr; })); });
+table('topLong', 'topLong', ['title', 'views', 'hours', 'avgSec']); table('topWeek', 'topWeek', ['title', 'views', 'hours']); table('topShorts', 'topShorts', ['title', 'views', 'likes']);
+const msg = (el, g) => { if (g.status === 'ok' && g.data && g.data.length) return false; el.replaceChildren(document.createTextNode(g.status === 'error' ? 'البيانات ما حمّلتش.' : '')); return true; };
+dash.draw('dailyChart', (el) => {
+  const g = dash.data('daily'); if (msg(el, g)) return; el.replaceChildren();
+  const rows = g.data.filter((r) => r.views != null).map((r) => ({d: new Date(r.date + 'T00:00:00Z'), v: r.views, s: r.gained})), W = el.clientWidth, H = 240, m = {t: 12, r: 14, b: 26, l: 44};
+  if (!rows.length || W < 80) return;
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.d), [m.l, W - m.r]), y = d3.scaleLinear([0, d3.max(rows, (r) => r.v)], [H - m.b, m.t]).nice();
+  const s = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'خط المشاهدات اليومية من بداية القناة');
+  s.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  s.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '.32em').attr('text-anchor', 'end').text(d3.format('~s'));
+  s.append('g').selectAll('text').data(x.ticks(Math.max(2, Math.floor(W / 110)))).join('text').attr('x', x).attr('y', H - 8).attr('text-anchor', 'middle').text(d3.utcFormat('%-d/%-m'));
+  s.append('path').attr('d', d3.line((r) => x(r.d), (r) => y(r.v))(rows)).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2.5);
+  const dot = s.append('circle').attr('r', 4).style('fill', dash.colors[0]).attr('opacity', 0), tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  s.on('pointermove', (e) => { const px = d3.pointer(e)[0], r = d3.least(rows, (q) => Math.abs(x(q.d) - px)); dot.attr('cx', x(r.d)).attr('cy', y(r.v)).attr('opacity', 1); tip.style('display', null).text(d3.utcFormat('%-d/%-m')(r.d) + ' · ' + fmt(r.v) + ' مشاهدة · +' + fmt(r.s) + ' مشترك'); const w = tip.node().offsetWidth; tip.style('left', Math.max(0, Math.min(W - w, x(r.d) - w / 2)) + 'px').style('top', Math.max(0, y(r.v) - 42) + 'px'); }).on('pointerleave', () => { dot.attr('opacity', 0); tip.style('display', 'none'); });
+});
+dash.draw('srcChart', (el) => {
+  const g = dash.data('trafficAr'); if (msg(el, g)) return; el.replaceChildren();
+  const rows = g.data, W = el.clientWidth, h = 30, L = 128, R = 64, H = rows.length * h + 6; if (W < 80) return;
+  const x = d3.scaleLinear([0, d3.max(rows, (r) => r.views)], [0, Math.max(20, W - L - R)]), s = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'عدد المشاهدات من كل مصدر');
+  const r = s.selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * h})`);
+  r.append('text').attr('x', W - 4).attr('y', h / 2).attr('dy', '.32em').attr('text-anchor', 'end').text((d) => d.name);
+  r.append('rect').attr('x', (d) => W - L - Math.max(2, x(d.views))).attr('y', 6).attr('width', (d) => Math.max(2, x(d.views))).attr('height', h - 12).attr('rx', 3).style('fill', (d, i) => d.name === 'إعلانات' ? 'var(--cds-chart-muted)' : dash.colors[0]);
+  r.append('text').attr('x', (d) => W - L - Math.max(2, x(d.views)) - 6).attr('y', h / 2).attr('dy', '.32em').attr('text-anchor', 'end').text((d) => fmt(d.views));
+});
+</script>
