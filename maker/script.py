@@ -3,6 +3,11 @@ import re, sys, glob, os
 sys.path.insert(0, '/root/fix/new'); from hooks import HOOK
 AR = '٠١٢٣٤٥٦٧٨٩'
 FIX = [('أحد عشر', 'حداشر'), ('اثنا عشر', 'اتناشر')]
+# names the voice reads wrong: written this way ONLY in the text that is sent to ElevenLabs (say.txt); the script and the captions keep the Arabic spelling
+SAY = {'بيشوي': 'Bishôôy'}   # Bi-shooy with a long o (the Arabic spelling is read as Bishwi); measured on 31 Dec 2026
+def say(t):
+    for a, b in SAY.items(): t = re.sub(r'(?<![\u0621-\u064a])([ولب]?)' + a + r'(?![\u0621-\u064a])', lambda m: (m.group(1) + ' ' if m.group(1) else '') + b, t)
+    return t
 def block(doc):
     ar = ''.join(AR[int(c)] for c in str(doc))
     for f in sorted(glob.glob('/root/scripts/b[0-9][0-9].md')):
@@ -14,4 +19,4 @@ def script(doc):
     return t[:-len(' [long pause]')]
 if __name__ == '__main__':
     for d in map(int, sys.argv[1:]):
-        os.makedirs(f'/root/fix/new/{d}', exist_ok=True); open(f'/root/fix/new/{d}/script.txt', 'w').write(script(d)); print(d, len(script(d)))
+        os.makedirs(f'/root/fix/new/{d}', exist_ok=True); open(f'/root/fix/new/{d}/script.txt', 'w').write(script(d)); open(f'/root/fix/new/{d}/say.txt', 'w').write(say(script(d))); print(d, len(script(d)))
