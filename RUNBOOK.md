@@ -82,3 +82,7 @@ Schedule what is finished. If episodes are still missing, use send_later (5 minu
 
 ## Report to Moustafa (end of every run, Egyptian Arabic, short)
 1. Table by day range: ✅ scheduled / 🎬 made, not scheduled / ✍ written, not made. 2. What was made this week and what is missing and why. 3. One finished video attached (SendUserFile), preferably the Bolbol one. 4. Channel numbers of the last 7 days: views without ads, subscribers, organic watch hours against 8,000 in the last 365 days (YouTube ad revenue threshold for new channels from 1 Feb 2027; about 154 a week) (watch time from ads does not count), best 3 episodes, and one suggestion. The dashboard link: https://claude.ai/artifact/GtkmGyCcNBbAQYKZUJqBLg (live from Metricool; the two advertised videos are listed by id in its code)
+
+## Redraw a finished episode over its own soundtrack (no voice credits)
+`cd /root/fix/new && python3 keep.py DOC VIDEO.mp4 && bash make.sh DOC 2d|3d` — finds the intro and outro songs, times every word, and redraws the pictures. The script (scripts/bNN.md), the hook (hooks.py) and the settings (cfg.py) of DOC must exist and the hook must match what the video says.
+Settings that help the picture follow the story: `by` (who speaks), `hold_by` (who holds the thing, first match wins), `subj` (who the sentence is about), `with` (people who stand there unnamed), `drop` (named but not there), `bgkw`/`block` (places). New places: court, curtain, prayer. New drawn things: dates, date, sponge, seapic, seapic2, rugroll, ticket, tiffin, maamoul, armband. New looks: `fez`, `beard`.

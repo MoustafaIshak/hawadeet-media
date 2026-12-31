@@ -31,7 +31,7 @@ f = np.fft.rfft(voice[:len(voice) // 1764 * 1764].reshape(-1, 1764) * np.hanning
 lo, hi = np.percentile(r, 10), np.percentile(r, 93); ENV = np.clip((r - lo * 1.3) / (hi - lo), 0, 1)
 
 # ---- helpers shared with the older generator
-VERB = r'(?:يقول|تقول|غنّت|غنّى|تعيّط|بتعيّط|يعيّط|عيّط|عيّطت|فكّر|فكّرت|قالوا|قال|قالت|سأل|سألت|ردّ|ردّت|رد|زعّق|زعّقت|صرخ|صرخت|نادى|نادت|همس|همست|كمّل|كمّلت)'
+VERB = r'(?<![\u0621-\u0652])(?:[وفبه]{0,2})(?:يقول|تقول|غنّت|غنّى|تعيّط|بتعيّط|يعيّط|عيّط|عيّطت|فكّر|فكّرت|قالوا|قال|قالت|سأل|سألت|ردّ|ردّت|رد|زعّق|زعّقت|صرخ|صرخت|نادى|نادت|همس|همست|كمّل|كمّلت)'
 def mood_of(tags):
     t = tags.lower()
     if 'crying' in t: return 'sad', 'tears'
@@ -128,6 +128,10 @@ def story_scene(segs, prev_ids, prev_bg, extra=None, hook=False):
         elif hook and 'voice' in s['tags']: sp = voice_who(s['tags'], list(cast))
         if mm and not s['text'][mm.end():].strip(): sp = None
         spk.append(sp); add(sp, bi)
+    for k, v in cfg.get('with', {}).items():   # {phrase: 'id id'} : people who stand in the scene although the narrator does not name them
+        if k in text: [add(c, 0) for c in v.split()]
+    for k, v in cfg.get('drop', {}).items():   # {phrase: id}: named by the narrator but not in the room
+        if k in text and v in present: present.remove(v)
     if prev_bg == 'night' and re.search('الصبح|تاني يوم', text): prev_bg = None
     bg = bg_for(text, prev_bg or cfg['bg'])
     if bg == 'night' and re.search('الصبح', text): bg = 'room'
@@ -136,6 +140,7 @@ def story_scene(segs, prev_ids, prev_bg, extra=None, hook=False):
     for bi, s in enumerate(segs):
         txt = s['text']; t0 = s['t0'] + off; end = (segs[bi + 1]['t0'] + off) if bi + 1 < len(segs) else dur - .3; sp = spk[bi]
         md, fx = mood_of(s['tags']); subj = sp or who_in(txt, present) or hero; act = {}; hold = None
+        subj = sp or next((v for k, v in cfg.get('subj', {}).items() if k in txt), subj)   # {phrase: id}: who the sentence is about
         for pat, a in ACT:
             if re.search(pat, txt):
                 if a == 'walk' and (bi == 0 or subj != hero): continue
@@ -146,7 +151,7 @@ def story_scene(segs, prev_ids, prev_bg, extra=None, hook=False):
         for kw, e in cfg.get('props', {}).items():
             if kw in txt: hold = hold or (subj if sp or cast[subj]['t'] == 'kid' else hero); base['prop'] = e
         for kw, who_ in cfg.get('hold_by', {}).items():
-            if kw in txt: hold = who_
+            if kw in txt: hold = who_; break
         if hold and base.get('prop'): base['hold'] = hold
         elif hold: base['hold'] = hold; base['prop'] = cfg.get('prop_at', {}).get(len(scenes), cfg['prop'])
         if re.search(r'طاخ|وقعت|وقع |اتكسر|بوم|اتقطع', txt): base['shake'] = round(t0 + .4, 2)
