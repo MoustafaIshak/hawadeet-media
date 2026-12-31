@@ -173,7 +173,7 @@ function camera(sc,t,st,cast){if(sc.cam){const[c,l]=sc.cam;cam.position.set(...c
   if(!ids.length){cam.position.set(lp(-1.2,1.2,k),2.9,12.5-k*1.2);cam.lookAt(lp(-.4,.4,k),2.6,-4);return}
   if(s.who&&st[s.who]){const c=cast[s.who],x=Xw(st[s.who].x),o=xs.filter(q=>Math.abs(q-x)>.2).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x))[0];const close=s.i%3===2||o==null;fx=close?x+(o==null?0:Math.sign(o-x)*.32):lp(x,o,.36);d=close?4.1:Math.max(5.0,(Math.abs((o??x)-x)/2+1.15)/.476);fy=c.hy*(close?.86:.72);yaw=-Math.sign((o??x+sd)-x)*.2;h=close?.12:.3;d*=1-.07*sm(k)}
   else{const a=Math.min(...xs),b=Math.max(...xs),H=Math.max(...ids.map(i=>cast[i].H));fx=(a+b)/2;d=Math.max(5.2,((b-a)/2+1.35)/.476,(H+.7)/.536);fy=H*.44;yaw=sd*lp(.2,.06,sm(k));h=.55;d*=s.w?1.12:lp(1.04,.94,sm(k))}
-  if(fzn){d*=1.16;fy+=.2}
+  if(fzn){const kid=s.who&&st[s.who]&&!cast[s.who].fez&&xs.length>1;d*=kid?1.3:1.16;fy+=kid?.42:.2}
   let sx=0,sy=0;(sc.beats||[]).forEach(b=>{if(b.shake!=null){const q=pr(t,b.shake,.5);if(q>0&&q<1){sx=Math.sin(t*60)*.06*(1-q);sy=Math.cos(t*53)*.05*(1-q)}}});
   cam.position.set(fx+Math.sin(yaw)*d+sx,fy+h+sy,.1+Math.cos(yaw)*d);cam.lookAt(fx+sx,fy-.13,0)}
 function placeP(p,ch,sc,t,st,mood,env,talk,g){}
